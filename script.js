@@ -1,33 +1,49 @@
-const loginForm = document.getElementById("loginForm");
 
-loginForm.addEventListener("submit", function (event) {
-  event.preventDefault();
+const loginForm = document.getElementById('loginForm');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const togglePassword = document.getElementById('togglePassword');
+const formMessage = document.getElementById('formMessage');
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
+// Show / Hide Password
+togglePassword.addEventListener('click', function () {
+    const isHidden = passwordInput.type === 'password';
 
-  if (email === "" || password === "") {
-    alert("Please fill in all fields.");
-    return;
-  }
+    passwordInput.type = isHidden ? 'text' : 'password';
+    togglePassword.textContent = isHidden ? 'Hide' : 'Show';
 
-  if (password.length < 6) {
-    alert("Password must be at least 6 characters long.");
-    return;
-  }
+    togglePassword.setAttribute(
+        'aria-label',
+        isHidden ? 'Hide password' : 'Show password'
+    );
 
-  alert("Login form submitted successfully!");
+    togglePassword.setAttribute('aria-pressed', String(isHidden));
 });
 
-const passwordInput = document.getElementById("password");
-const togglePassword = document.getElementById("togglePassword");
+// Login Form Validation
+loginForm.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-togglePassword.addEventListener("click", function () {
-  if (passwordInput.type === "password") {
-    passwordInput.type = "text";
-    togglePassword.textContent = "Hide";
-  } else {
-    passwordInput.type = "password";
-    togglePassword.textContent = "Show";
-  }
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    formMessage.textContent = '';
+    formMessage.className = 'form-message';
+
+    if (!email || !password) {
+        showMessage('Please fill in all fields.', 'error');
+        return;
+    }
+
+    if (password.length < 6) {
+        showMessage('Password must be at least 6 characters.', 'error');
+        return;
+    }
+
+    showMessage('Login form submitted successfully!', 'success');
 });
+
+function showMessage(message, type) {
+    formMessage.textContent = message;
+    formMessage.classList.add(type);
+}
