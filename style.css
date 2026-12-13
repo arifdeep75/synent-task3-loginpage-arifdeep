@@ -116,6 +116,33 @@ button:hover {
     background: #4338ca;
 }
 
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-wrapper button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    padding: 5px;
+    background: transparent;
+    color: #4f46e5;
+    font-size: 12px;
+}
+
+.password-wrapper button:hover {
+    background: transparent;
+    color: #4338ca;
+}
+
+
 /* Responsive Design */
 @media (max-width: 480px) {
     .login-card {
@@ -126,3 +153,4 @@ button:hover {
         font-size: 24px;
     }
 }
+
